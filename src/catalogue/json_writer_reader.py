@@ -1,8 +1,8 @@
 import json
 
 
-from errors import CatalogueErrors, IncorrectEntityError, JSONFileError
-from models import Book, Catalogue
+from .errors import CatalogueErrors, IncorrectEntityError, JSONFileError
+from .models import Book, Catalogue
 from pathlib import Path
 
 
@@ -22,7 +22,7 @@ def json_reader(file):
     except OSError as error:
         raise JSONFileError(f"Cannot read file {file}: {error}")
 
-def catalogue_loader(data):
+def catalogue_loader(catalogue, data):
 
     if data is not None:
         books = data["books"]
@@ -30,18 +30,15 @@ def catalogue_loader(data):
     else:
         raise JSONFileError("Incorrect JSON file")
 
-    catalogue = Catalogue()
-
-    for book in books:
-
+    for book_data in books:
         try:
             book = Book(
-            id=book["id"],
-            title=book["title"],
-            category=book["category"],
-            year=book["year"],
-            author=book["author"],
-            publisher=book["publisher"]
+                id=book_data["id"],
+                title=book_data["title"],
+                category=book_data["category"],
+                year=book_data["year"],
+                author=book_data["author"],
+                publisher=book_data["publisher"]
             )
 
             catalogue.add(book)

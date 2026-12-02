@@ -1,4 +1,4 @@
-class CatalogueErrors():
+class CatalogueErrors(Exception):
     pass
 
 class IncorrectEntityError(CatalogueErrors):

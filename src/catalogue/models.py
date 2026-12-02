@@ -3,7 +3,7 @@ import copy
 
 
 from dataclasses import dataclass
-from errors import (
+from .errors import (
     CLIConfigError,
     DuplicatedIdError,
     IncorrectEntityError,
@@ -23,17 +23,17 @@ class Book():
 
     def __post_init__(self):
         if not isinstance(self.id, str) or not self.id.strip():
-            raise IncorrectEntityError("Incorrect entity: incorrect id")
+            raise IncorrectEntityError("\nIncorrect entity: incorrect id")
         if not isinstance(self.title, str) or not self.title.strip():
-            raise IncorrectEntityError("Incorrect entity: incorrect title")
+            raise IncorrectEntityError("\nIncorrect entity: incorrect title")
         if not isinstance(self.category, str) or not self.category.strip():
-            raise IncorrectEntityError("Incorrect entity: incorrect category")
+            raise IncorrectEntityError("\nIncorrect entity: incorrect category")
         if not isinstance(self.year, int) or self.year < 0 or self.year > 2026:
-            raise IncorrectEntityError("Incorrect entity: incorrect date")
+            raise IncorrectEntityError("\nIncorrect entity: incorrect date")
         if not isinstance(self.author, str) or not self.author.strip():
-            raise IncorrectEntityError("Incorrect entity: incorrect author")
+            raise IncorrectEntityError("\nIncorrect entity: incorrect author")
         if not isinstance(self.publisher, str) or not self.publisher.strip():
-            raise IncorrectEntityError("Incorrect entity: incorrect publisher")
+            raise IncorrectEntityError("\nIncorrect entity: incorrect publisher")
 
 
 class Catalogue():
@@ -41,10 +41,10 @@ class Catalogue():
         self.books={}
 
     def add(self, book):
-        if book.book_id in self.books:
+        if book.id in self.books:
             raise DuplicatedIdError("Id of this book already exists in the catalogue")
         
-        self.books[book.book_id] = book
+        self.books[book.id] = book
 
     def get(self, book_id):
         copy = self.books.get(book_id)
