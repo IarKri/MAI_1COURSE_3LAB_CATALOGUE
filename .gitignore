@@ -1,4 +1,6 @@
 TODO.kanban
+books.json
+loaded_books.json
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
