@@ -49,7 +49,7 @@ class Catalogue():
     def get(self, book_id):
         copy = self.books.get(book_id)
 
-        return copy
+        return copy.deepcopy(self.books.get(book_id))
 
     def remove(self, book_id):
         if book_id not in self.books:
@@ -59,16 +59,24 @@ class Catalogue():
 
     def find_by_name(self, title):
         return [
-            book for book in self.books.values()
+            copy.deepcopy(book) for book in self.books.values()
             if book.title.lower() == title.lower()
         ]
 
     def find_by_category(self, category):
         return [
-            book for book in self.books.values()
+            copy.deepcopy(book) for book in self.books.values()
             if book.category.lower() == category.lower()
         ]
 
+    def __len__(self):
+        return len(self.books)
+
+    def __iter__(self):
+        return iter(copy.deepcopy(list(self.books.values())))
+
+    def __contains__(self, book_id):
+        return book_id in self.books
 
 class CustomArgumentParser(argparse.ArgumentParser):
     '''
