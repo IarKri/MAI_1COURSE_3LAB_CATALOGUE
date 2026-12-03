@@ -47,8 +47,8 @@ class Catalogue():
         self.books[book.id] = book
 
     def get(self, book_id):
-        copy = self.books.get(book_id)
-
+        if book_id not in self.books:
+            raise NotFoundObjectError("Book with this id is not in the catalogue yet")
         return copy.deepcopy(self.books.get(book_id))
 
     def remove(self, book_id):
@@ -58,16 +58,16 @@ class Catalogue():
         del self.books[book_id]
 
     def find_by_name(self, title):
-        return [
-            copy.deepcopy(book) for book in self.books.values()
-            if book.title.lower() == title.lower()
-        ]
+        if not any(book.title.lower() == title.lower() for book in self.books.values()):
+            raise NotFoundObjectError("Book with this title is not in the catalogue yet")
+
+        return [copy.deepcopy(book) for book in self.books.values() if book.title.lower() == title.lower()]
 
     def find_by_category(self, category):
-        return [
-            copy.deepcopy(book) for book in self.books.values()
-            if book.category.lower() == category.lower()
-        ]
+        if not any(book.category.lower() == category.lower() for book in self.books.values()):
+            raise NotFoundObjectError("Books of this category are not in the catalogue yet")
+
+        return [copy.deepcopy(book) for book in self.books.values() if book.category.lower() == category.lower()]
 
     def __len__(self):
         return len(self.books)
