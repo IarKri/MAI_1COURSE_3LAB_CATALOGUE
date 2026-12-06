@@ -8,6 +8,7 @@ from .errors import(
     DamagedFileError,
     DuplicatedIdError,
     IncorrectEntityError,
+    JSONFileError,
     NotFoundObjectError,
     UnsupportedFileFormatError
     )
@@ -90,15 +91,15 @@ def parser(argv=None):
     )
 
     length = subparser.add_parser(
-        "__len__"
+        "length"
     )
 
     iteration=subparser.add_parser(
-        "__iter__"
+        "list"
     )
 
     content=subparser.add_parser(
-        "__contains__"
+        "contains"
     )
 
     content.add_argument(
@@ -130,15 +131,17 @@ def main(argv=None):
     try:
         data = json_reader("books.json")
         catalogue = catalogue_loader(catalogue, data)
-    except FileNotFoundError:
-        pass
+    except FileNotFoundError as error:
+        raise FileNotFoundError(f"{error}: Such file wasn`t found")
+    except JSONFileError as error:
+        raise JSONFileError(f"{error}: JSON file contains an error")
 
     if args.command == "load":
         data = json_reader(args.file)
         catalogue=catalogue_loader(catalogue,data)
         json_writer("books.json", catalogue)
 
-    if args.command == "add":
+    elif args.command == "add":
 
         print("\nEnter book id: ")
         book_id = input()
@@ -150,7 +153,7 @@ def main(argv=None):
         category = input()
 
         print("\nEnter the year of your book: ")
-        year = int(input())
+        year = input()
 
         print("\nEnter the author of your book: ")
         author = input()
@@ -185,14 +188,14 @@ def main(argv=None):
     elif args.command == "find_by_category":
         print(catalogue.find_by_category(args.book_category))
 
-    elif args.command == "__len__":
+    elif args.command == "length":
         print(catalogue.__len__())
 
-    elif args.command == "__iter__":
+    elif args.command == "list":
         for book in catalogue:
             print(book)
 
-    elif args.command == "__contains__":
+    elif args.command == "contains":
         print(args.content in catalogue)
 
 if __name__ == "__main__":
