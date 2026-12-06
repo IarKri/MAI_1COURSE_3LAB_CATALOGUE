@@ -112,8 +112,17 @@ def parser(argv=None):
     )
 
     loader.add_argument(
-        "file",
+        "file_to_load_from",
         help = "File to load catologue from"
+    )
+
+    file_path = subparser.add_parser(
+        "--file_to_load_path"
+    )
+
+    file_path.add_argument(
+        "file_to_load_into",
+        help = "Path of the file in which the catalogue will be loaded"
     )
     return parser.parse_args(argv)
 
@@ -129,7 +138,7 @@ def main(argv=None):
     catalogue = Catalogue()
 
     try:
-        data = json_reader("books.json")
+        data = json_reader(args.file_to_load_into)
         catalogue = catalogue_loader(catalogue, data)
     except FileNotFoundError as error:
         raise FileNotFoundError(f"{error}: Such file wasn`t found")
@@ -137,23 +146,27 @@ def main(argv=None):
         raise JSONFileError(f"{error}: JSON file contains an error")
 
     if args.command == "load":
-        data = json_reader(args.file)
+        data = json_reader(args.file_to_load_from)
         catalogue=catalogue_loader(catalogue,data)
-        json_writer("books.json", catalogue)
+        json_writer(args.file_to_load_into, catalogue)
+
 
     elif args.command == "add":
 
-        print("\nEnter book id: ")
+        print("\nEnter the id of your book: ")
         book_id = input()
 
-        print("\nEnter your book title: ")
+        print("\nEnter the title of your book: ")
         title = input()
 
-        print("\nEnter your book category: ")
+        print("\nEnter the category of your book: ")
         category = input()
 
         print("\nEnter the year of your book: ")
-        year = input()
+        try:
+            year = int(input())
+        except ValueError:
+            raise IncorrectEntityError(f"Incorrect year")
 
         print("\nEnter the author of your book: ")
         author = input()
@@ -172,7 +185,7 @@ def main(argv=None):
         )
         catalogue.add(book)
         json_writer("books.json", catalogue)
-        print("Your book was successfully added into the catalogue")
+        print("\nYour book was successfully added into the catalogue")
 
     if args.command == "get":
         print(catalogue.get(args.book_id))

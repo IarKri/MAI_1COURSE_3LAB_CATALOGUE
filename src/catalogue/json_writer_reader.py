@@ -51,6 +51,9 @@ def catalogue_loader(catalogue, data):
     return catalogue
 
 def json_writer(file, catalogue):
+
+    path=Path(file)
+
     data = {
         "books": [
             {
