@@ -43,7 +43,7 @@ class Catalogue():
     def add(self, book):
         if book.id in self.books:
             raise DuplicatedIdError("\nBook with this ID already exists in the catalogue")
-        
+
         self.books[book.id] = book
 
     def get(self, book_id):
@@ -54,20 +54,22 @@ class Catalogue():
     def remove(self, book_id):
         if book_id not in self.books:
             raise NotFoundObjectError("\nBook with this id is not in the catalogue yet")
-        
+
         del self.books[book_id]
 
     def find_by_name(self, title):
         if not any(book.title.lower() == title.lower() for book in self.books.values()):
             raise NotFoundObjectError("\nBook with this title is not in the catalogue yet")
 
-        return [copy.deepcopy(book) for book in self.books.values() if book.title.lower() == title.lower()]
+        return [copy.deepcopy(book) for book in self.books.values() if \
+                book.title.lower() == title.lower()]
 
     def find_by_category(self, category):
         if not any(book.category.lower() == category.lower() for book in self.books.values()):
             raise NotFoundObjectError("\nBooks of this category are not in the catalogue yet")
 
-        return [copy.deepcopy(book) for book in self.books.values() if book.category.lower() == category.lower()]
+        return [copy.deepcopy(book) for book in self.books.values() if \
+                book.category.lower() == category.lower()]
 
     def __len__(self):
         return len(self.books)

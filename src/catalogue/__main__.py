@@ -1,15 +1,10 @@
 import argparse
-import copy
 import sys
 
 from .errors import(
     CatalogueErrors,
-    CLIConfigError,
-    DamagedFileError,
-    DuplicatedIdError,
+    FormatError,
     IncorrectEntityError,
-    JSONFileError,
-    NotFoundObjectError,
     UnsupportedFileFormatError
     )
 
@@ -38,7 +33,7 @@ def parser(argv=None):
             ""
             ""
         ),
-        formatter_class=format        
+        formatter_class=format
     )
 
     subparser = parser.add_subparsers(
@@ -116,6 +111,7 @@ def parser(argv=None):
     imported=subparser.add_parser(
         "import"
     )
+
     imported.add_argument(
         "file",
         help="Path to the catalogue file to download from"
@@ -134,23 +130,37 @@ def main(argv=None):
 
     catalogue = Catalogue()
 
+    data = None
+
     try:
         data = json_reader(args.export)
-        catalogue = catalogue_loader(catalogue, data)
     except FileNotFoundError:
         pass
-    except JSONFileError:
-        pass
+
 
     if args.command == "import":
-            data = json_reader(args.export)
-            catalogue_1 = catalogue_loader(Catalogue(), data)
-            data = json_reader(args.file)
-            temp_catalogue=Catalogue()
-            for book in catalogue_1:
-                temp_catalogue.add(book)
-            temp_catalogue = catalogue_loader(temp_catalogue, data)
-            json_writer(args.export, temp_catalogue)
+
+        if not args.file.endswith(".json"):
+            raise UnsupportedFileFormatError(f"Unsupported file format: {args.file}")
+        try:
+            exported_catalogue = catalogue_loader(Catalogue(), data)
+        except FormatError as error:
+            raise FormatError(f"Export file: {error}")
+
+        data = json_reader(args.file)
+
+        try:
+            imported_catalogue = catalogue_loader(Catalogue(), data)
+        except FormatError as error:
+            raise FormatError(f"Import file: {error}")
+
+        temp_catalogue=Catalogue()
+        for book in exported_catalogue:
+            temp_catalogue.add(book)
+        for book in imported_catalogue:
+            temp_catalogue.add(book)
+        json_writer(args.export, temp_catalogue)
+        print("Your catalogue was successfully imported")
 
 
     elif args.command == "add":
@@ -168,7 +178,7 @@ def main(argv=None):
         try:
             year = int(input())
         except ValueError:
-            raise IncorrectEntityError(f"Incorrect year")
+            raise IncorrectEntityError("Incorrect year")
 
         print("\nEnter the author of your book: ")
         author = input()
@@ -189,7 +199,7 @@ def main(argv=None):
         json_writer(args.export, catalogue)
         print("\nYour book was successfully added into the catalogue")
 
-    if args.command == "get":
+    elif args.command == "get":
         print(catalogue.get(args.book_id))
 
     elif args.command == "remove":

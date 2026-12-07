@@ -10,7 +10,7 @@ class DuplicatedIdError(CatalogueErrors):
 class NotFoundObjectError(CatalogueErrors):
     pass
 
-class UnsupportedFileFormatError(CatalogueErrors):
+class FormatError(CatalogueErrors):
     pass
 
 class DamagedFileError(CatalogueErrors):
@@ -20,4 +20,7 @@ class CLIConfigError(CatalogueErrors):
     pass
 
 class JSONFileError(CatalogueErrors):
+    pass
+
+class UnsupportedFileFormatError(CatalogueErrors):
     pass
