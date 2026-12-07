@@ -68,7 +68,7 @@ def catalogue_loader(catalogue, data):
     if "format_version" not in data:
         raise FormatError("File must contain format version")
 
-    if  data["format_version"] != 1.0:
+    if  data["format_version"] != 1.1:
         raise FormatError("Format version of the file must be 1.0")
 
     for book_data in books:
@@ -104,7 +104,7 @@ def json_writer(file, catalogue):
     path=Path(file)
 
     data = {
-        "format_version":1.0,
+        "format_version":1.1,
         "books": [
             {
                 "id": book.id,

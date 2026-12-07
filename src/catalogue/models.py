@@ -13,7 +13,7 @@ from .errors import (
 
 
 @dataclass
-class Book():
+class Book(frozen=True):
     '''
     Класс книга
 
@@ -166,6 +166,8 @@ class Catalogue():
     def __iter__(self):
         '''
         Метод получения содержимого каталога
+
+        Возвращает копии книг в порядке их добавления в каталог
 
         Returns: все книги каталога
         '''
