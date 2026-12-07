@@ -7,6 +7,7 @@ from catalogue.errors import (
     NotFoundObjectError
 )
 
+
 @pytest.fixture
 def book():
     return Book(
@@ -28,7 +29,7 @@ def test_valid_book_creation(book):
     assert book.title == "Idiot"
 
 
-def test_invalid_book_creation(book):
+def test_invalid_book_creation():
     with pytest.raises(IncorrectEntityError):
         return Book(
         id="123",
