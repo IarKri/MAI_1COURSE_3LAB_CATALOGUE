@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 
-from .errors import CatalogueErrors, FormatError, IncorrectEntityError, JSONFileError
-from .models import Book
+from .errors import CatalogueErrors, DuplicatedIdError, FormatError, IncorrectEntityError, JSONFileError
+from .models import Book, Catalogue
 
 
 def json_reader(file):
@@ -14,10 +14,10 @@ def json_reader(file):
 
     Args:
         file: файл, содержимое которого необходимо прочитать
-    
+
     Returns:
         data: содержимое файла
-    
+
     Raises:
         JsonFileError: ошибка в json файле
     '''
@@ -37,10 +37,11 @@ def json_reader(file):
     except OSError as error:
         raise JSONFileError(f"Cannot read file {file}: {error}")
 
+
 def catalogue_loader(catalogue, data):
     '''
     Загрузка данных в каталог
-    
+
     Args:
         catalogue: каталог
 
@@ -48,7 +49,7 @@ def catalogue_loader(catalogue, data):
 
     Returns:
         catalogue: заполненный каталог
-    
+
     Raises:
         FormatError: ошибка формата версии файла
 
@@ -68,8 +69,10 @@ def catalogue_loader(catalogue, data):
     if "format_version" not in data:
         raise FormatError("File must contain format version")
 
-    if  data["format_version"] != 1.1:
+    if data["format_version"] != 1.1:
         raise FormatError("Format version of the file must be 1.0")
+
+    temp_catalogue = Catalogue()
 
     for book_data in books:
         try:
@@ -82,14 +85,21 @@ def catalogue_loader(catalogue, data):
                 publisher=book_data["publisher"]
             )
 
-            catalogue.add(book)
+            temp_catalogue.add(book)
 
         except CatalogueErrors:
             raise
         except (KeyError, ValueError, TypeError) as error:
             raise IncorrectEntityError(f"Cannot add a book: {error}")
 
+    for book in temp_catalogue:
+        if book.id in catalogue:
+            raise DuplicatedIdError(
+                "Book with this ID already exists in the catalogue")
+        catalogue.add(book)
+
     return catalogue
+
 
 def json_writer(file, catalogue):
     '''
@@ -101,10 +111,10 @@ def json_writer(file, catalogue):
         catalogue: каталог
     '''
 
-    path=Path(file)
+    path = Path(file)
 
     data = {
-        "format_version":1.1,
+        "format_version": 1.1,
         "books": [
             {
                 "id": book.id,
@@ -121,8 +131,8 @@ def json_writer(file, catalogue):
     with open(path, "w", encoding="utf-8") as json_file:
 
         json.dump(
-                data,
-                json_file,
-                ensure_ascii=False,
-                indent=4
-            )
+            data,
+            json_file,
+            ensure_ascii=False,
+            indent=4
+        )
