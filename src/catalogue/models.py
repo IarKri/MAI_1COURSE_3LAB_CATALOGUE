@@ -14,6 +14,24 @@ from .errors import (
 
 @dataclass
 class Book():
+    '''
+    Класс книга
+
+    Хранит в себе информацию о книге
+
+    Attributes:
+        id: идентификатор книги
+
+        title: название книги
+
+        category: категория книги
+
+        year: год написания книги
+
+        author: автор книги
+
+        publisher: издательство книги
+    '''
     id: str
     title: str
     category: str
@@ -22,6 +40,12 @@ class Book():
     publisher: str
 
     def __post_init__(self):
+        '''
+        Проверка атрибутов книги
+
+        Raises:
+            IncorrectEntityError: некорректная сущность
+        '''
         if not isinstance(self.id, str) or not self.id.strip():
             raise IncorrectEntityError("\nIncorrect entity: incorrect id")
         if not isinstance(self.title, str) or not self.title.strip():
@@ -37,27 +61,76 @@ class Book():
 
 
 class Catalogue():
+    '''
+    Класс каталог
+
+    Хранит в себе книги
+    
+    Attributes:
+        books: книги
+    '''
     def __init__(self):
+        '''
+        Инициализация атрибутов
+        '''
         self.books={}
 
     def add(self, book):
+        '''
+        Метод добавления книги в каталог
+
+        Args:
+            book: книга
+        
+        Raises:
+            DuplicatedIdError: ID книги, добавляемой в каталог, уже хранистя в каталоге
+        
+        '''
         if book.id in self.books:
             raise DuplicatedIdError("\nBook with this ID already exists in the catalogue")
 
         self.books[book.id] = book
 
     def get(self, book_id):
+        '''
+        Метод получения книги из каталога
+
+        Args:
+            book_id: идентификатор книги
+
+        Returns: книга с заданным идентификатором
+        '''
         if book_id not in self.books:
             raise NotFoundObjectError("\nBook with this id is not in the catalogue yet")
         return copy.deepcopy(self.books.get(book_id))
 
     def remove(self, book_id):
+        '''
+        Метод удаления книги из каталога
+
+        Args:
+            book_id: идентификатор книги
+
+        Raises:
+            NotFoundObjectError: Объект не был найден в каталоге
+        '''
         if book_id not in self.books:
             raise NotFoundObjectError("\nBook with this id is not in the catalogue yet")
 
         del self.books[book_id]
 
     def find_by_name(self, title):
+        '''
+        Метод поиска объекта в каталоге по названию
+
+        Args:
+            title: название книги
+        
+        Raises:
+            NotFoundObjectError: Объект не был найден в каталоге
+        
+        Returns: книга с заданным названием
+        '''
         if not any(book.title.lower() == title.lower() for book in self.books.values()):
             raise NotFoundObjectError("\nBook with this title is not in the catalogue yet")
 
@@ -65,6 +138,17 @@ class Catalogue():
                 book.title.lower() == title.lower()]
 
     def find_by_category(self, category):
+        '''
+        Метод поиска объекта в каталоге по категории
+
+        Args:
+            category: категория книги
+        
+        Raises:
+            NotFoundObjectError: Объект не был найден в каталоге
+        
+        Returns: книга с заданной категорией
+        '''
         if not any(book.category.lower() == category.lower() for book in self.books.values()):
             raise NotFoundObjectError("\nBooks of this category are not in the catalogue yet")
 
@@ -72,9 +156,19 @@ class Catalogue():
                 book.category.lower() == category.lower()]
 
     def __len__(self):
+        '''
+        Метод подсчета длины каталога
+
+        Returns: длина каталога
+        '''
         return len(self.books)
 
     def __iter__(self):
+        '''
+        Метод получения содержимого каталога
+
+        Returns: все книги каталога
+        '''
         return iter(copy.deepcopy(list(self.books.values())))
 
     def __contains__(self, book_id):

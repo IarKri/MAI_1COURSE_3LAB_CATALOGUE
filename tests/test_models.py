@@ -91,7 +91,7 @@ def test_iteration_order(catalogue):
 
 def test_remove_not_existing_id(catalogue):
     with pytest.raises(NotFoundObjectError):
-        assert catalogue.remove("1")
+        catalogue.remove("1")
 
 def test_getting_not_existing_book(catalogue):
     with pytest.raises(NotFoundObjectError):
@@ -104,3 +104,18 @@ def test_find_by_name_not_existing_book(catalogue):
 def test_find_by_category_not_existing_book(catalogue):
     with pytest.raises(NotFoundObjectError):
         assert catalogue.find_by_name("1")
+
+def test_len_catalogue(catalogue, book):
+    catalogue.add(book)
+
+    assert len(catalogue) == 1
+
+def test_iteration_catalogue(catalogue, book):
+    catalogue.add(book)
+
+    assert list(catalogue) == [Book(id='123', title='Idiot', category='Novel', year=1800, author='Dostoevskiy', publisher='Prosvyaschenie')]
+
+def test_contain_book_in_catalogue(catalogue, book):
+    catalogue.add(book)
+
+    assert book.id in catalogue

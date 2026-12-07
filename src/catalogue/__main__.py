@@ -13,6 +13,15 @@ from .models import Book, Catalogue, CustomArgumentParser
 
 
 def parser(argv=None):
+    '''
+    Формирует парсер аргументов
+
+    Args:
+        Argv: Аргументы, подающиеся на вход
+
+    Returns:
+        argparse.Namespace: объект с указанными полями 
+    '''
     format = argparse.RawTextHelpFormatter
     parser = CustomArgumentParser(
         prog = "catalogue",
@@ -125,15 +134,22 @@ def main(argv=None):
 
     Args:
         argv: Аргументы, подающиеся на вход
+    
+    Raises:
+        UnsupportedFileFormatError: формат файла не json
+
+        FormatError: ошибка формата версии
+
+        IncorrectEntityError: некорректная сущность
     """
     args = parser(argv)
 
-    catalogue = Catalogue()
 
     data = None
 
     try:
         data = json_reader(args.export)
+        catalogue = catalogue_loader(Catalogue(), data)
     except FileNotFoundError:
         pass
 

@@ -10,6 +10,16 @@ from .models import Book
 
 def json_reader(file):
     '''
+    Чтение json файла
+
+    Args:
+        file: файл, содержимое которого необходимо прочитать
+    
+    Returns:
+        data: содержимое файла
+    
+    Raises:
+        JsonFileError: ошибка в json файле
     '''
     path = Path(file)
     try:
@@ -28,6 +38,22 @@ def json_reader(file):
         raise JSONFileError(f"Cannot read file {file}: {error}")
 
 def catalogue_loader(catalogue, data):
+    '''
+    Загрузка данных в каталог
+    
+    Args:
+        catalogue: каталог
+
+        data: содержимое, для загрузки в каталог
+
+    Returns:
+        catalogue: заполненный каталог
+    
+    Raises:
+        FormatError: ошибка формата версии файла
+
+        IncorrectEntityError: ошибка сущности
+    '''
 
     try:
         if data is not None:
@@ -66,6 +92,14 @@ def catalogue_loader(catalogue, data):
     return catalogue
 
 def json_writer(file, catalogue):
+    '''
+    Запись в json файл
+
+    Args:
+        file: файл, в который запишется каталог
+
+        catalogue: каталог
+    '''
 
     path=Path(file)
 
