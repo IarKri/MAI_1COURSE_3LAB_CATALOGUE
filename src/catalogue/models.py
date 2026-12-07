@@ -8,8 +8,7 @@ from .errors import (
     DuplicatedIdError,
     IncorrectEntityError,
     NotFoundObjectError
-    )
-
+)
 
 
 @dataclass
@@ -51,13 +50,15 @@ class Book():
         if not isinstance(self.title, str) or not self.title.strip():
             raise IncorrectEntityError("\nIncorrect entity: incorrect title")
         if not isinstance(self.category, str) or not self.category.strip():
-            raise IncorrectEntityError("\nIncorrect entity: incorrect category")
+            raise IncorrectEntityError(
+                "\nIncorrect entity: incorrect category")
         if not isinstance(self.year, int) or self.year < 0 or self.year > 2026:
             raise IncorrectEntityError("\nIncorrect entity: incorrect date")
         if not isinstance(self.author, str) or not self.author.strip():
             raise IncorrectEntityError("\nIncorrect entity: incorrect author")
         if not isinstance(self.publisher, str) or not self.publisher.strip():
-            raise IncorrectEntityError("\nIncorrect entity: incorrect publisher")
+            raise IncorrectEntityError(
+                "\nIncorrect entity: incorrect publisher")
 
 
 class Catalogue():
@@ -65,15 +66,16 @@ class Catalogue():
     Класс каталог
 
     Хранит в себе книги
-    
+
     Attributes:
         books: книги
     '''
+
     def __init__(self):
         '''
         Инициализация атрибутов
         '''
-        self.books={}
+        self.books = {}
 
     def add(self, book):
         '''
@@ -81,13 +83,14 @@ class Catalogue():
 
         Args:
             book: книга
-        
+
         Raises:
             DuplicatedIdError: ID книги, добавляемой в каталог, уже хранистя в каталоге
-        
+
         '''
         if book.id in self.books:
-            raise DuplicatedIdError("\nBook with this ID already exists in the catalogue")
+            raise DuplicatedIdError(
+                "\nBook with this ID already exists in the catalogue")
 
         self.books[book.id] = book
 
@@ -101,7 +104,8 @@ class Catalogue():
         Returns: книга с заданным идентификатором
         '''
         if book_id not in self.books:
-            raise NotFoundObjectError("\nBook with this id is not in the catalogue yet")
+            raise NotFoundObjectError(
+                "\nBook with this id is not in the catalogue yet")
         return copy.deepcopy(self.books.get(book_id))
 
     def remove(self, book_id):
@@ -115,7 +119,8 @@ class Catalogue():
             NotFoundObjectError: Объект не был найден в каталоге
         '''
         if book_id not in self.books:
-            raise NotFoundObjectError("\nBook with this id is not in the catalogue yet")
+            raise NotFoundObjectError(
+                "\nBook with this id is not in the catalogue yet")
 
         del self.books[book_id]
 
@@ -125,16 +130,17 @@ class Catalogue():
 
         Args:
             title: название книги
-        
+
         Raises:
             NotFoundObjectError: Объект не был найден в каталоге
-        
+
         Returns: книга с заданным названием
         '''
         if not any(book.title.lower() == title.lower() for book in self.books.values()):
-            raise NotFoundObjectError("\nBook with this title is not in the catalogue yet")
+            raise NotFoundObjectError(
+                "\nBook with this title is not in the catalogue yet")
 
-        return [copy.deepcopy(book) for book in self.books.values() if \
+        return [copy.deepcopy(book) for book in self.books.values() if
                 book.title.lower() == title.lower()]
 
     def find_by_category(self, category):
@@ -143,16 +149,17 @@ class Catalogue():
 
         Args:
             category: категория книги
-        
+
         Raises:
             NotFoundObjectError: Объект не был найден в каталоге
-        
+
         Returns: книга с заданной категорией
         '''
         if not any(book.category.lower() == category.lower() for book in self.books.values()):
-            raise NotFoundObjectError("\nBooks of this category are not in the catalogue yet")
+            raise NotFoundObjectError(
+                "\nBooks of this category are not in the catalogue yet")
 
-        return [copy.deepcopy(book) for book in self.books.values() if \
+        return [copy.deepcopy(book) for book in self.books.values() if
                 book.category.lower() == category.lower()]
 
     def __len__(self):
@@ -175,6 +182,7 @@ class Catalogue():
 
     def __contains__(self, book_id):
         return book_id in self.books
+
 
 class CustomArgumentParser(argparse.ArgumentParser):
     '''

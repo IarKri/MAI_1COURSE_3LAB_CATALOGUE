@@ -35,19 +35,22 @@ def test_json_file_with_error(tmp_path):
     with pytest.raises(JSONFileError):
         assert json_reader(file)
 
+
 def test_unknown_version_format_error():
-    data = {"format_version":3.0,
-            "books":[]
+    data = {"format_version": 3.0,
+            "books": []
             }
     with pytest.raises(FormatError):
         catalogue_loader(Catalogue(), data)
 
+
 def test_no_version_format_error():
     data = {
-            "books":[]
-            }
+        "books": []
+    }
     with pytest.raises(FormatError):
         catalogue_loader(Catalogue(), data)
+
 
 def test_round_trip_json(tmp_path, book):
     file = tmp_path/"test_roud_trip_json_file.json"
@@ -58,10 +61,11 @@ def test_round_trip_json(tmp_path, book):
 
     data = json_reader(file)
 
-    catalogue=catalogue_loader(Catalogue(), data)
+    catalogue = catalogue_loader(Catalogue(), data)
 
     assert len(catalogue) == 1
     assert catalogue.get("123") == book
+
 
 def test_absence_of_partial_changes():
 
@@ -87,8 +91,5 @@ def test_absence_of_partial_changes():
         ]
     }
 
-
     with pytest.raises(IncorrectEntityError):
         assert catalogue_loader(Catalogue(), data)
-
-    

@@ -1,12 +1,12 @@
 import argparse
 import sys
 
-from .errors import(
+from .errors import (
     CatalogueErrors,
     FormatError,
     IncorrectEntityError,
     UnsupportedFileFormatError
-    )
+)
 
 from .json_writer_reader import json_reader, json_writer, catalogue_loader
 from .models import Book, Catalogue, CustomArgumentParser
@@ -24,7 +24,7 @@ def parser(argv=None):
     '''
     format = argparse.RawTextHelpFormatter
     parser = CustomArgumentParser(
-        prog = "catalogue",
+        prog="catalogue",
         description=(
             "Books catalogue\n"
             "Supports:\n"
@@ -46,8 +46,8 @@ def parser(argv=None):
     )
 
     subparser = parser.add_subparsers(
-        dest = "command",
-        required = True,
+        dest="command",
+        required=True,
         title="Set of commands",
         parser_class=CustomArgumentParser
     )
@@ -98,11 +98,11 @@ def parser(argv=None):
         "length"
     )
 
-    iteration=subparser.add_parser(
+    iteration = subparser.add_parser(
         "list"
     )
 
-    content=subparser.add_parser(
+    content = subparser.add_parser(
         "contains"
     )
 
@@ -117,7 +117,7 @@ def parser(argv=None):
         help="Path to the catalogue file to download into"
     )
 
-    imported=subparser.add_parser(
+    imported = subparser.add_parser(
         "import"
     )
 
@@ -128,13 +128,14 @@ def parser(argv=None):
 
     return parser.parse_args(argv)
 
+
 def main(argv=None):
     """
     Запускает работу всей программы
 
     Args:
         argv: Аргументы, подающиеся на вход
-    
+
     Raises:
         UnsupportedFileFormatError: формат файла не json
 
@@ -144,7 +145,6 @@ def main(argv=None):
     """
     args = parser(argv)
 
-
     data = None
 
     try:
@@ -153,11 +153,11 @@ def main(argv=None):
     except FileNotFoundError:
         pass
 
-
     if args.command == "import":
 
         if not args.file.endswith(".json"):
-            raise UnsupportedFileFormatError(f"Unsupported file format: {args.file}")
+            raise UnsupportedFileFormatError(
+                f"Unsupported file format: {args.file}")
         try:
             exported_catalogue = catalogue_loader(Catalogue(), data)
         except FormatError as error:
@@ -170,14 +170,13 @@ def main(argv=None):
         except FormatError as error:
             raise FormatError(f"Import file: {error}")
 
-        temp_catalogue=Catalogue()
+        temp_catalogue = Catalogue()
         for book in exported_catalogue:
             temp_catalogue.add(book)
         for book in imported_catalogue:
             temp_catalogue.add(book)
         json_writer(args.export, temp_catalogue)
         print("Your catalogue was successfully imported")
-
 
     elif args.command == "add":
 
@@ -202,7 +201,6 @@ def main(argv=None):
         print("\nEnter the publisher of your book: ")
         publisher = input()
 
-
         book = Book(
             id=book_id,
             title=title,
@@ -221,7 +219,8 @@ def main(argv=None):
     elif args.command == "remove":
         catalogue.remove(args.book_id)
         json_writer(args.export, catalogue)
-        print(f"Book with id {args.book_id} was successefully removed from the catalogue")
+        print(
+            f"Book with id {args.book_id} was successefully removed from the catalogue")
 
     elif args.command == "find_by_name":
         print(catalogue.find_by_name(args.book_title))
@@ -238,6 +237,7 @@ def main(argv=None):
 
     elif args.command == "contains":
         print(args.content in catalogue)
+
 
 if __name__ == "__main__":
     try:
