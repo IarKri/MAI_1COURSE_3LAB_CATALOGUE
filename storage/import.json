@@ -1,0 +1,28 @@
+{
+    "books": [
+        {
+            "id": "loader = subparser.add_parser()",
+            "title": "12",
+            "category": "13",
+            "year": 13,
+            "author": "13",
+            "publisher": "13"
+        },
+        {
+            "id": "14",
+            "title": "123",
+            "category": "23",
+            "year": 23,
+            "author": "23",
+            "publisher": "23"
+        },
+        {
+            "id": "53",
+            "title": "34",
+            "category": "34",
+            "year": 12,
+            "author": "34",
+            "publisher": "34"
+        }
+    ]
+}

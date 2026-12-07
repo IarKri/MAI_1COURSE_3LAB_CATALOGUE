@@ -107,23 +107,20 @@ def parser(argv=None):
         help="Checking if book with current id exists if the catalogue"
     )
 
-    loader = subparser.add_parser(
-        "load"
+    parser.add_argument(
+        "--export",
+        default="storage/export.json",
+        help="Path to the catalogue file to download into"
     )
 
-    loader.add_argument(
-        "file_to_load_from",
-        help = "File to load catologue from"
+    imported=subparser.add_parser(
+        "import"
+    )
+    imported.add_argument(
+        "file",
+        help="Path to the catalogue file to download from"
     )
 
-    file_path = subparser.add_parser(
-        "--file_to_load_path"
-    )
-
-    file_path.add_argument(
-        "file_to_load_into",
-        help = "Path of the file in which the catalogue will be loaded"
-    )
     return parser.parse_args(argv)
 
 def main(argv=None):
@@ -138,17 +135,22 @@ def main(argv=None):
     catalogue = Catalogue()
 
     try:
-        data = json_reader(args.file_to_load_into)
+        data = json_reader(args.export)
         catalogue = catalogue_loader(catalogue, data)
-    except FileNotFoundError as error:
-        raise FileNotFoundError(f"{error}: Such file wasn`t found")
-    except JSONFileError as error:
-        raise JSONFileError(f"{error}: JSON file contains an error")
+    except FileNotFoundError:
+        pass
+    except JSONFileError:
+        pass
 
-    if args.command == "load":
-        data = json_reader(args.file_to_load_from)
-        catalogue=catalogue_loader(catalogue,data)
-        json_writer(args.file_to_load_into, catalogue)
+    if args.command == "import":
+            data = json_reader(args.export)
+            catalogue_1 = catalogue_loader(Catalogue(), data)
+            data = json_reader(args.file)
+            temp_catalogue=Catalogue()
+            for book in catalogue_1:
+                temp_catalogue.add(book)
+            temp_catalogue = catalogue_loader(temp_catalogue, data)
+            json_writer(args.export, temp_catalogue)
 
 
     elif args.command == "add":
@@ -184,7 +186,7 @@ def main(argv=None):
             publisher=publisher
         )
         catalogue.add(book)
-        json_writer("books.json", catalogue)
+        json_writer(args.export, catalogue)
         print("\nYour book was successfully added into the catalogue")
 
     if args.command == "get":
@@ -192,7 +194,7 @@ def main(argv=None):
 
     elif args.command == "remove":
         catalogue.remove(args.book_id)
-        json_writer("books.json", catalogue)
+        json_writer(args.export, catalogue)
         print(f"Book with id {args.book_id} was successefully removed from the catalogue")
 
     elif args.command == "find_by_name":
@@ -202,7 +204,7 @@ def main(argv=None):
         print(catalogue.find_by_category(args.book_category))
 
     elif args.command == "length":
-        print(catalogue.__len__())
+        print(len(catalogue))
 
     elif args.command == "list":
         for book in catalogue:
