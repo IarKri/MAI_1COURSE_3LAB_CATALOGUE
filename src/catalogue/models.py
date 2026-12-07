@@ -13,7 +13,7 @@ from .errors import (
 
 
 @dataclass
-class Book(frozen=True):
+class Book():
     '''
     Класс книга
 
