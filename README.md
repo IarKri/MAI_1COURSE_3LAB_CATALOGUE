@@ -14,7 +14,7 @@ __Каталог библотечных книг__
         `Title`: Idiot - название книги, 
         `Year`: 1800 - год написания книги, 
         `Category`: Favourite books - категория книги, 
-        `Author`: Dostoevskiy автор книги, 
+        `Author`: Dostoevskiy - автор книги, 
         `Publisher`: Ast - издательство книги
 
 - **Catalogue** - хранение информации о книге и о версии каталога
