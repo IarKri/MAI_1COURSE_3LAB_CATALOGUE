@@ -38,9 +38,17 @@ def parser(argv=None):
         ),
         epilog=(
             "Examples:\n"
-            ""
-            ""
-            ""
+            "python -m catalogue add\n"
+            "python -m catalogue get\n"
+            "python -m catalogue remove\n"
+            "python -m catalogue find_by_category\n"
+            "python -m catalogue find_by_name\n"
+            "python -m catalogue length\n"
+            "python -m catalogue list\n"
+            "python -m catalogue contains\n"
+            "python -m catalogue import books.json\n"
+            "python -m catalogue --export books.json\n"
+            "python -m cayalogue --export storage/export.json import storage/import.json\n"
         ),
         formatter_class=format
     )
@@ -59,7 +67,8 @@ def parser(argv=None):
     )
 
     finding_by_name = subparser.add_parser(
-        "find_by_name"
+        "find_by_name",
+        help="Command to find a book by its title"
     )
 
     finding_by_name.add_argument(
@@ -68,7 +77,8 @@ def parser(argv=None):
     )
 
     finding_by_category = subparser.add_parser(
-        "find_by_category"
+        "find_by_category",
+        help="Command to find books by category"
     )
 
     finding_by_category.add_argument(
@@ -77,7 +87,8 @@ def parser(argv=None):
     )
 
     getting = subparser.add_parser(
-        "get"
+        "get",
+        help="Command to get the book from the catalogue by ID"
     )
 
     getting.add_argument(
@@ -86,7 +97,8 @@ def parser(argv=None):
     )
 
     removing = subparser.add_parser(
-        "remove"
+        "remove",
+        help="Command to remove the book from the catalogue by its ID"
     )
 
     removing.add_argument(
@@ -95,15 +107,18 @@ def parser(argv=None):
     )
 
     length = subparser.add_parser(
-        "length"
+        "length",
+        help="Command to return the number of the books in the catalogue"
     )
 
     iteration = subparser.add_parser(
-        "list"
+        "list",
+        help="Command to return all the books from the catalogue"
     )
 
     content = subparser.add_parser(
-        "contains"
+        "contains",
+        help="Command to check existence of the book in the catalogue"
     )
 
     content.add_argument(
@@ -118,12 +133,19 @@ def parser(argv=None):
     )
 
     imported = subparser.add_parser(
-        "import"
+        "import",
+        help="Command to import catalogue"
     )
 
     imported.add_argument(
         "file",
         help="Path to the catalogue file to download from"
+    )
+
+    read_view = subparser.add_parser(
+        "read-only-view",
+        help="Command to return the catalogue in a format of the read-only-view"
+
     )
 
     return parser.parse_args(argv)
@@ -237,6 +259,9 @@ def main(argv=None):
 
     elif args.command == "contains":
         print(args.content in catalogue)
+
+    elif args.command == "read-only-view":
+        print(catalogue.read_only_view())
 
 
 if __name__ == "__main__":

@@ -1,13 +1,4 @@
 {
-    "format_version": 1.0,
-    "books": [
-        {
-            "id": "123",
-            "title": "123",
-            "category": "123",
-            "year": 123,
-            "author": "123",
-            "publisher": "123"
-        }
-    ]
+    "format_version": 1.1,
+    "books": []
 }

@@ -4,7 +4,13 @@ import json
 from pathlib import Path
 
 
-from .errors import CatalogueErrors, DuplicatedIdError, FormatError, IncorrectEntityError, JSONFileError
+from .errors import (
+    CatalogueErrors,
+    DuplicatedIdError,
+    FormatError,
+    IncorrectEntityError,
+    JSONFileError
+)
 from .models import Book, Catalogue
 
 
@@ -57,6 +63,8 @@ def catalogue_loader(catalogue, data):
     '''
 
     try:
+        if not isinstance(data, dict):
+            raise JSONFileError("Incorrect JSON file")
         if data is not None:
             books = data["books"]
         else:
@@ -70,12 +78,12 @@ def catalogue_loader(catalogue, data):
         raise FormatError("File must contain format version")
 
     if data["format_version"] != 1.1:
-        raise FormatError("Format version of the file must be 1.0")
+        raise FormatError("Format version of the file must be 1.1")
 
     temp_catalogue = Catalogue()
 
-    for book_data in books:
-        try:
+    try:
+        for book_data in books:
             book = Book(
                 id=book_data["id"],
                 title=book_data["title"],
@@ -87,15 +95,17 @@ def catalogue_loader(catalogue, data):
 
             temp_catalogue.add(book)
 
-        except CatalogueErrors:
-            raise
-        except (KeyError, ValueError, TypeError) as error:
-            raise IncorrectEntityError(f"Cannot add a book: {error}")
+    except CatalogueErrors:
+        raise
+    except (KeyError, ValueError, TypeError) as error:
+        raise IncorrectEntityError(f"Cannot add a book: {error}")
 
     for book in temp_catalogue:
         if book.id in catalogue:
             raise DuplicatedIdError(
                 "Book with this ID already exists in the catalogue")
+
+    for book in temp_catalogue:
         catalogue.add(book)
 
     return catalogue

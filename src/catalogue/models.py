@@ -1,5 +1,6 @@
 import argparse
 import copy
+from types import MappingProxyType
 
 
 from dataclasses import dataclass
@@ -11,7 +12,7 @@ from .errors import (
 )
 
 
-@dataclass
+@dataclass(frozen=True)
 class Book():
     '''
     Класс книга
@@ -52,7 +53,7 @@ class Book():
         if not isinstance(self.category, str) or not self.category.strip():
             raise IncorrectEntityError(
                 "\nIncorrect entity: incorrect category")
-        if not isinstance(self.year, int) or self.year < 0 or self.year > 2026:
+        if type(self.year) is not int or self.year < 0 or self.year > 2026:
             raise IncorrectEntityError("\nIncorrect entity: incorrect date")
         if not isinstance(self.author, str) or not self.author.strip():
             raise IncorrectEntityError("\nIncorrect entity: incorrect author")
@@ -182,6 +183,9 @@ class Catalogue():
 
     def __contains__(self, book_id):
         return book_id in self.books
+
+    def read_only_view(self):
+        return MappingProxyType(self.books)
 
 
 class CustomArgumentParser(argparse.ArgumentParser):

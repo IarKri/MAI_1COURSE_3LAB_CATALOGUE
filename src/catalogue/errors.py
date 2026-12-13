@@ -4,6 +4,7 @@ class CatalogueErrors(Exception):
     '''
     pass
 
+
 class IncorrectEntityError(CatalogueErrors):
     '''
     Класс ошибки неверной сущности
@@ -11,6 +12,7 @@ class IncorrectEntityError(CatalogueErrors):
     Наследуется от CatalogueErrors
     '''
     pass
+
 
 class DuplicatedIdError(CatalogueErrors):
     '''
@@ -20,6 +22,7 @@ class DuplicatedIdError(CatalogueErrors):
     '''
     pass
 
+
 class NotFoundObjectError(CatalogueErrors):
     '''
     Класс ошибки ненайденного объекта
@@ -27,6 +30,7 @@ class NotFoundObjectError(CatalogueErrors):
     Наследуется от CatalogueErrors
     '''
     pass
+
 
 class FormatError(CatalogueErrors):
     '''
@@ -36,6 +40,7 @@ class FormatError(CatalogueErrors):
     '''
     pass
 
+
 class CLIConfigError(CatalogueErrors):
     '''
     Класс ошибки аргументов командной строки
@@ -44,6 +49,7 @@ class CLIConfigError(CatalogueErrors):
     '''
     pass
 
+
 class JSONFileError(CatalogueErrors):
     '''
     Класс ошибки в json файле
@@ -51,6 +57,7 @@ class JSONFileError(CatalogueErrors):
     Наследуется от CatalogueErrors
     '''
     pass
+
 
 class UnsupportedFileFormatError(CatalogueErrors):
     '''

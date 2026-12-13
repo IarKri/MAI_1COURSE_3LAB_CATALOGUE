@@ -1,16 +1,14 @@
-import pytest
-
-
 from pathlib import Path
+
+
+import pytest
 
 
 from catalogue.models import Book, Catalogue
 from catalogue.errors import (
-    DuplicatedIdError,
     FormatError,
     IncorrectEntityError,
     JSONFileError,
-    NotFoundObjectError
 )
 from catalogue.json_writer_reader import catalogue_loader, json_reader, json_writer
 
@@ -67,29 +65,36 @@ def test_round_trip_json(tmp_path, book):
     assert catalogue.get("123") == book
 
 
-def test_absence_of_partial_changes():
+def test_absence_of_partial_changes(book):
+
+    first_book = book
+    catalogue = Catalogue()
+    catalogue.add(first_book)
+    correct_catalogue = list(catalogue)
 
     data = {
-        "format_version": 1.0,
+        "format_version": 1.1,
         "books": [
             {
-                "id": "book1",
-                "title": "Book 1",
-                "category": "Fantasy",
+                "id": "123",
+                "title": "title",
+                "category": "fantasy",
                 "year": 2020,
-                "author": "Author 1",
-                "publisher": "Publisher 1"
+                "author": "Author",
+                "publisher": "Publisher"
             },
             {
-                "id": "book2",
-                "title": "Book 2",
-                "category": "Fantasy",
+                "id": "321",
+                "title": "title title",
+                "category": "fantasy",
                 "year": -100,
-                "author": "Author 2",
-                "publisher": "Publisher 2"
+                "author": "auth",
+                "publisher": "pub"
             }
         ]
     }
 
     with pytest.raises(IncorrectEntityError):
-        assert catalogue_loader(Catalogue(), data)
+        catalogue_loader(catalogue, data)
+
+    assert list(catalogue) == correct_catalogue
